@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amor El Hamrouni - Enseignant & Formateur</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- React & ReactDOM -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <!-- Babel pour comprendre le JSX -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    
+    <style>
+        /* Ajustements scrollbar pour Chrome/Safari/Webkit */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #475569; 
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-200">
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+
+        // --- ICONES SVG (Corrigées avec des Fragments <>) ---
+        const IconBase = ({ d, className }) => (
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+                {d}
+            </svg>
+        );
+
+        const Mail = (props) => <IconBase {...props} d={<><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></>} />;
+        const Phone = (props) => <IconBase {...props} d={<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>} />;
+        const BookOpen = (props) => <IconBase {...props} d={<><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 1-4 4v14a3 3 0 0 1 3-3h7z"/></>} />;
+        const Users = (props) => <IconBase {...props} d={<><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></>} />;
+        const Briefcase = (props) => <IconBase {...props} d={<><rect width="20" height="14" x="2" y="7" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></>} />;
+        const Award = (props) => <IconBase {...props} d={<><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></>} />;
+        const GraduationCap = (props) => <IconBase {...props} d={<><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></>} />;
+        const CheckCircle = (props) => <IconBase {...props} d={<><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></>} />;
+
+
+        // --- COMPOSANT PRINCIPAL ---
+        const Portfolio = () => {
+            const [activeSection, setActiveSection] = useState('home');
+            const [isScrolled, setIsScrolled] = useState(false);
+
+            useEffect(() => {
+                const handleScroll = () => {
+                setIsScrolled(window.scrollY > 50);
+                };
+                window.addEventListener('scroll', handleScroll);
+                return () => window.removeEventListener('scroll', handleScroll);
+            }, []);
+
+            const scrollTo = (id) => {
+                const element = document.getElementById(id);
+                if (element) {
+                element.scrollIntoView({ behavior: 'smooth' });
+                setActiveSection(id);
+                }
+            };
+
+            const NavLink = ({ id, label }) => (
+                <button
+                onClick={() => scrollTo(id)}
+                className={`text-sm font-medium transition-colors duration-300 ${
+                    activeSection === id 
+                    ? 'text-white font-bold border-b-2 border-white' 
+                    : 'text-slate-400 hover:text-white'
+                }`}
+                >
+                {label}
+                </button>
+            );
+
+            return (
+                <div className="min-h-screen bg-slate-950 font-sans text-slate-200 selection:bg-blue-900 selection:text-white">
+                {/* Navigation */}
+                <nav className={`fixed w-full z-50 transition-all duration-300 ${isScrolled ? 'bg-slate-950/90 backdrop-blur-md shadow-sm shadow-slate-900 py-4' : 'bg-transparent py-6'}`}>
+                    <div className="max-w-6xl mx-auto px-6 flex justify-between items-center">
+                    <div className="text-xl font-bold tracking-tight text-white">
+                        AMOR<span className="text-slate-500">.E</span>
+                    </div>
+                    <div className="hidden md:flex space-x-8">
+                        <NavLink id="profil" label="Profil" />
+                        <NavLink id="competences" label="Compétences" />
+                        <NavLink id="parcours" label="Parcours" />
+                        <NavLink id="contact" label="Contact" />
+                    </div>
+                    </div>
+                </nav>
+
+                {/* Hero Section */}
+                <header id="home" className="relative pt-32 pb-20 lg:pt-48 lg:pb-32 px-6 overflow-hidden">
+                    <div className="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 bg-blue-900 rounded-full blur-3xl opacity-20"></div>
+                    <div className="absolute bottom-0 left-0 -ml-20 -mb-20 w-80 h-80 bg-slate-800 rounded-full blur-3xl opacity-20"></div>
+                    
+                    <div className="max-w-4xl mx-auto text-center relative z-10">
+                    <div className="inline-flex items-center px-3 py-1 rounded-full bg-slate-900 border border-slate-800 text-slate-300 text-xs font-semibold tracking-wide uppercase mb-6">
+                        <span className="w-2 h-2 bg-green-500 rounded-full mr-2 shadow-[0_0_8px_rgba(34,197,94,0.6)]"></span>
+                        Disponible pour opportunités
+                    </div>
+                    <h1 className="text-5xl md:text-7xl font-extrabold text-white mb-6 tracking-tight leading-tight">
+                        Amor El Hamrouni
+                    </h1>
+                    <p className="text-xl md:text-2xl text-slate-400 mb-10 font-light max-w-2xl mx-auto leading-relaxed">
+                        Enseignant & Formateur d'Adultes <br/>
+                        <span className="font-semibold text-slate-200">Gestion | Marketing | Communication</span>
+                    </p>
+                    
+                    <div className="flex flex-col sm:flex-row justify-center gap-4">
+                        <button onClick={() => scrollTo('contact')} className="px-8 py-4 bg-white text-slate-950 rounded-lg font-semibold hover:bg-slate-200 transition-all shadow-lg hover:shadow-slate-900/50 transform hover:-translate-y-1">
+                        Me Contacter
+                        </button>
+                        <button onClick={() => scrollTo('profil')} className="px-8 py-4 bg-transparent text-white border border-slate-700 rounded-lg font-semibold hover:bg-slate-800 transition-all">
+                        Découvrir mon profil
+                        </button>
+                    </div>
+                    </div>
+                </header>
+
+                {/* Profil Section */}
+                <section id="profil" className="py-20 bg-slate-950">
+                    <div className="max-w-5xl mx-auto px-6">
+                    <div className="grid md:grid-cols-12 gap-12 items-start">
+                        <div className="md:col-span-4">
+                        <h2 className="text-3xl font-bold text-white mb-6 relative inline-block">
+                            Profil Professionnel
+                            <span className="absolute bottom-1 left-0 w-1/3 h-3 bg-blue-900/50 -z-10"></span>
+                        </h2>
+                        <div className="p-6 bg-slate-900 rounded-xl border border-slate-800">
+                            <div className="flex items-center space-x-3 text-slate-300 mb-4">
+                            <GraduationCap className="w-5 h-5 text-blue-400" />
+                            <span className="font-medium">Certifié CAP</span>
+                            </div>
+                            <div className="flex items-center space-x-3 text-slate-300">
+                            <Award className="w-5 h-5 text-blue-400" />
+                            <span className="font-medium">Bachelier en Marketing</span>
+                            </div>
+                        </div>
+                        </div>
+                        <div className="md:col-span-8 space-y-6 text-lg text-slate-400 leading-relaxed">
+                        <p>
+                            Enseignant en sciences économiques, gestion et marketing, je m’appuie sur une 
+                            <span className="font-semibold text-white"> expérience solide en entreprise</span>, 
+                            au sein de plusieurs sociétés, dans des fonctions commerciales et de gestion de la relation clientèle.
+                        </p>
+                        <p>
+                            Ce passage par des contextes professionnels variés confère aux matières que j’enseigne une 
+                            <span className="italic text-slate-200">légitimité concrète</span> et une compréhension fine des attentes du monde du travail.
+                        </p>
+                        <p>
+                            J’ai ensuite développé une grande polyvalence au sein des différents réseaux de l’enseignement secondaire 
+                            de la Fédération Wallonie-Bruxelles (général, technique, professionnel, CEFA, spécialisé).
+                            Je structure des apprentissages rigoureux, clairement balisés et connectés aux réalités du travail.
+                        </p>
+                        </div>
+                    </div>
+                    </div>
+                </section>
+
+                {/* Compétences Section */}
+                <section id="competences" className="py-20 bg-slate-900 border-t border-slate-800">
+                    <div className="max-w-6xl mx-auto px-6">
+                    <div className="text-center mb-16">
+                        <h2 className="text-3xl font-bold text-white mb-4">Compétences Clés</h2>
+                        <div className="w-16 h-1 bg-slate-700 mx-auto"></div>
+                    </div>
+
+                    <div className="grid md:grid-cols-3 gap-8">
+                        {/* Carte 1 */}
+                        <div className="bg-slate-950 p-8 rounded-2xl shadow-sm border border-slate-800 hover:border-slate-700 transition-colors">
+                        <div className="w-12 h-12 bg-blue-900/20 rounded-xl flex items-center justify-center mb-6 text-blue-400">
+                            <Users className="w-6 h-6" />
+                        </div>
+                        <h3 className="text-xl font-bold text-white mb-4">Pédagogie & Gestion</h3>
+                        <ul className="space-y-3">
+                            {['Pédagogie différenciée et inclusive', 'Gestion de classe structurée', 'Conception de séquences rigoureuses'].map((item, i) => (
+                            <li key={i} className="flex items-start text-slate-400 text-sm">
+                                <CheckCircle className="w-4 h-4 text-green-500 mr-2 mt-1 flex-shrink-0" />
+                                <span>{item}</span>
+                            </li>
+                            ))}
+                        </ul>
+                        </div>
+
+                        {/* Carte 2 */}
+                        <div className="bg-slate-950 p-8 rounded-2xl shadow-sm border border-slate-800 hover:border-slate-700 transition-colors">
+                        <div className="w-12 h-12 bg-indigo-900/20 rounded-xl flex items-center justify-center mb-6 text-indigo-400">
+                            <BookOpen className="w-6 h-6" />
+                        </div>
+                        <h3 className="text-xl font-bold text-white mb-4">Disciplines Enseignées</h3>
+                        <ul className="space-y-3">
+                            {['Sciences économiques & Gestion', 'Marketing & Vente', 'Réalité de l’entreprise', 'Soutien filières qualifiantes'].map((item, i) => (
+                            <li key={i} className="flex items-start text-slate-400 text-sm">
+                                <CheckCircle className="w-4 h-4 text-indigo-400 mr-2 mt-1 flex-shrink-0" />
+                                <span>{item}</span>
+                            </li>
+                            ))}
+                        </ul>
+                        </div>
+
+                        {/* Carte 3 */}
+                        <div className="bg-slate-950 p-8 rounded-2xl shadow-sm border border-slate-800 hover:border-slate-700 transition-colors">
+                        <div className="w-12 h-12 bg-slate-800 rounded-xl flex items-center justify-center mb-6 text-slate-400">
+                            <Briefcase className="w-6 h-6" />
+                        </div>
+                        <h3 className="text-xl font-bold text-white mb-4">Collaboration & Outils</h3>
+                        <ul className="space-y-3">
+                            {['Travail d’équipe multidisciplinaire', 'Suivi individualisé des élèves', 'Maîtrise outils numériques (Teams, Canva, Office)'].map((item, i) => (
+                            <li key={i} className="flex items-start text-slate-400 text-sm">
+                                <CheckCircle className="w-4 h-4 text-slate-500 mr-2 mt-1 flex-shrink-0" />
+                                <span>{item}</span>
+                            </li>
+                            ))}
+                        </ul>
+                        </div>
+                    </div>
+                    </div>
+                </section>
+
+                {/* Parcours Section */}
+                <section id="parcours" className="py-20 bg-slate-950">
+                    <div className="max-w-4xl mx-auto px-6">
+                    <h2 className="text-3xl font-bold text-white mb-12 text-center">Expériences Professionnelles</h2>
+                    
+                    <div className="relative border-l-2 border-slate-800 ml-4 md:ml-6 space-y-12">
+                        {[
+                        {
+                            school: "Institut d’Enseignement Secondaire Paramédical Provincial (Mons)",
+                            role: "Enseignant – 6ᵉ technique (Aspirant Nursing)",
+                            details: "Animation de cours pratiques en filière paramédicale. Projets interdisciplinaires développant l’esprit critique."
+                        },
+                        {
+                            school: "École Le Trèfle (Pecq)",
+                            role: "Enseignant spécialisé",
+                            details: "Accompagnement individualisé. Adaptation des méthodes aux besoins spécifiques. Collaboration étroite avec équipes paramédicales."
+                        },
+                        {
+                            school: "Institut d’Enseignement Technique Secondaire (Charleroi)",
+                            role: "Enseignant – Gestion de projet pédagogique",
+                            details: "Modules interactifs centrés sur la planification et la coopération. Développement de l’initiative élève."
+                        },
+                        {
+                            school: "Athénée Royal de Quiévrain",
+                            role: "Professeur – Comptabilité & Gestion",
+                            details: "Transmission structurée des compétences techniques. Préparation active aux épreuves de qualification."
+                        },
+                        {
+                            school: "CEFA de Tournai",
+                            role: "Enseignant – Logistique & Vente",
+                            details: "Formation en alternance. Suivi individualisé et coordination avec les entreprises partenaires."
+                        },
+                        {
+                            school: "Collège de la Lys (Comines)",
+                            role: "Enseignant – Sciences économiques",
+                            details: "Animation interactive (études de cas, débats). Lien constant avec l'actualité économique."
+                        },
+                        {
+                            school: "Institut d’Enseignement Technique Notre-Dame (Charleroi)",
+                            role: "Enseignant – Gestion & Marketing",
+                            details: "Modules orientés projets. Encadrement de business plans et accompagnement de stages."
+                        }
+                        ].map((job, idx) => (
+                        <div key={idx} className="relative pl-8 md:pl-12 group">
+                            {/* Timeline Dot */}
+                            <span className="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-slate-950 border-4 border-slate-700 group-hover:border-blue-500 transition-colors"></span>
+                            
+                            <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between mb-2">
+                            <h3 className="text-xl font-bold text-white">{job.school}</h3>
+                            </div>
+                            <p className="text-blue-400 font-medium mb-2">{job.role}</p>
+                            <p className="text-slate-400 leading-relaxed max-w-2xl">{job.details}</p>
+                        </div>
+                        ))}
+                    </div>
+                    </div>
+                </section>
+
+                {/* Diplômes */}
+                <section className="py-20 bg-black text-white">
+                    <div className="max-w-4xl mx-auto px-6 text-center">
+                    <h2 className="text-3xl font-bold mb-12">Formation</h2>
+                    <div className="grid md:grid-cols-2 gap-8">
+                        <div className="p-6 border border-slate-800 rounded-xl bg-slate-900">
+                        <Award className="w-10 h-10 text-yellow-500 mx-auto mb-4" />
+                        <h3 className="text-xl font-bold mb-2">Certificat d’Aptitudes Pédagogiques (CAP)</h3>
+                        <p className="text-slate-400">Fédération Wallonie-Bruxelles</p>
+                        </div>
+                        <div className="p-6 border border-slate-800 rounded-xl bg-slate-900">
+                        <GraduationCap className="w-10 h-10 text-blue-400 mx-auto mb-4" />
+                        <h3 className="text-xl font-bold mb-2">Bachelier en Marketing</h3>
+                        <p className="text-slate-400">Haute École de la Communauté Française de Mons</p>
+                        </div>
+                    </div>
+                    </div>
+                </section>
+
+                {/* Contact Footer */}
+                <footer id="contact" className="bg-slate-950 pt-20 pb-10 border-t border-slate-800">
+                    <div className="max-w-3xl mx-auto px-6 text-center">
+                    <h2 className="text-3xl font-bold text-white mb-8">Discutons de vos besoins pédagogiques</h2>
+                    
+                    <div className="flex flex-col md:flex-row justify-center gap-6 mb-12">
+                        <a href="mailto:AmorElhamrouni@gmail.com" className="flex items-center justify-center space-x-3 px-8 py-4 bg-slate-900 border border-slate-800 rounded-lg hover:bg-slate-800 hover:border-blue-500/50 transition-all group">
+                        <Mail className="w-5 h-5 text-slate-500 group-hover:text-blue-400" />
+                        <span className="text-slate-300 group-hover:text-blue-200 font-medium">AmorElhamrouni@gmail.com</span>
+                        </a>
+                        <a href="tel:0487898793" className="flex items-center justify-center space-x-3 px-8 py-4 bg-slate-900 border border-slate-800 rounded-lg hover:bg-slate-800 hover:border-green-500/50 transition-all group">
+                        <Phone className="w-5 h-5 text-slate-500 group-hover:text-green-400" />
+                        <span className="text-slate-300 group-hover:text-green-200 font-medium">0487.89.87.93</span>
+                        </a>
+                    </div>
+
+                    <p className="text-slate-600 text-sm">
+                        © {new Date().getFullYear()} Amor El Hamrouni. Tous droits réservés.
+                    </p>
+                    </div>
+                </footer>
+                </div>
+            );
+        };
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<Portfolio />);
+    </script>
+</body>
+</html>
