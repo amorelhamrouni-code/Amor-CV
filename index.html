@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Amor El Hamrouni - Enseignant & Formateur</title>
+    <title>Amor El Hamrouni - Enseignant</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- React & ReactDOM -->
@@ -35,7 +35,7 @@
     <script type="text/babel">
         const { useState, useEffect } = React;
 
-        // --- ICONES SVG (Corrigées avec des Fragments <>) ---
+        // --- ICONES SVG ---
         const IconBase = ({ d, className }) => (
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
                 {d}
@@ -111,13 +111,14 @@
                     <div className="max-w-4xl mx-auto text-center relative z-10">
                     <div className="inline-flex items-center px-3 py-1 rounded-full bg-slate-900 border border-slate-800 text-slate-300 text-xs font-semibold tracking-wide uppercase mb-6">
                         <span className="w-2 h-2 bg-green-500 rounded-full mr-2 shadow-[0_0_8px_rgba(34,197,94,0.6)]"></span>
-                        Disponible pour opportunités
+                        Disponibilité Immédiate
                     </div>
-                    <h1 className="text-5xl md:text-7xl font-extrabold text-white mb-6 tracking-tight leading-tight">
+                    {/* Nom sur une seule ligne avec whitespace-nowrap */}
+                    <h1 className="text-3xl sm:text-5xl md:text-7xl font-extrabold text-white mb-6 tracking-tight leading-tight whitespace-nowrap">
                         Amor El Hamrouni
                     </h1>
                     <p className="text-xl md:text-2xl text-slate-400 mb-10 font-light max-w-2xl mx-auto leading-relaxed">
-                        Enseignant & Formateur d'Adultes <br/>
+                        Enseignant <br/>
                         <span className="font-semibold text-slate-200">Gestion | Marketing | Communication</span>
                     </p>
                     
@@ -154,18 +155,18 @@
                         </div>
                         <div className="md:col-span-8 space-y-6 text-lg text-slate-400 leading-relaxed">
                         <p>
-                            Enseignant en sciences économiques, gestion et marketing, je m’appuie sur une 
-                            <span className="font-semibold text-white"> expérience solide en entreprise</span>, 
-                            au sein de plusieurs sociétés, dans des fonctions commerciales et de gestion de la relation clientèle.
+                            Polyvalent sur l’ensemble des matières du secteur (Économie, Comptabilité, Gestion, Techniques de vente), 
+                            je conçois mon métier comme une passerelle entre l’école et la vie active.
                         </p>
                         <p>
-                            Ce passage par des contextes professionnels variés confère aux matières que j’enseigne une 
-                            <span className="italic text-slate-200">légitimité concrète</span> et une compréhension fine des attentes du monde du travail.
+                            Mon expérience en entreprise me permet d'illustrer la théorie par du concret, rendant ainsi les apprentissages 
+                            (même techniques) accessibles et sensés pour les élèves. Cette <span className="font-semibold text-white">approche pragmatique</span> est mon levier 
+                            pour capter l’intérêt et motiver la classe.
                         </p>
                         <p>
-                            J’ai ensuite développé une grande polyvalence au sein des différents réseaux de l’enseignement secondaire 
-                            de la Fédération Wallonie-Bruxelles (général, technique, professionnel, CEFA, spécialisé).
-                            Je structure des apprentissages rigoureux, clairement balisés et connectés aux réalités du travail.
+                            Sur le plan pédagogique, mon parcours varié — du Général au Spécialisé en passant par le CEFA — m'a appris à m'adapter 
+                            à toutes les réalités scolaires. Je sais faire preuve de la rigueur académique nécessaire, tout en ayant la souplesse indispensable 
+                            pour accompagner les élèves aux parcours plus complexes. Je propose une <span className="italic text-slate-200">présence rassurante, structurée et immédiatement opérationnelle</span> au service de votre équipe.
                         </p>
                         </div>
                     </div>
@@ -186,9 +187,13 @@
                         <div className="w-12 h-12 bg-blue-900/20 rounded-xl flex items-center justify-center mb-6 text-blue-400">
                             <Users className="w-6 h-6" />
                         </div>
-                        <h3 className="text-xl font-bold text-white mb-4">Pédagogie & Gestion</h3>
+                        <h3 className="text-xl font-bold text-white mb-4">Maîtrise Pédagogique</h3>
                         <ul className="space-y-3">
-                            {['Pédagogie différenciée et inclusive', 'Gestion de classe structurée', 'Conception de séquences rigoureuses'].map((item, i) => (
+                            {[
+                                'Gestion de classe adaptative (cadre structurant)',
+                                'Pédagogie du concret (ancrage professionnel)',
+                                'Différenciation et gestion de l’hétérogénéité'
+                            ].map((item, i) => (
                             <li key={i} className="flex items-start text-slate-400 text-sm">
                                 <CheckCircle className="w-4 h-4 text-green-500 mr-2 mt-1 flex-shrink-0" />
                                 <span>{item}</span>
@@ -202,9 +207,14 @@
                         <div className="w-12 h-12 bg-indigo-900/20 rounded-xl flex items-center justify-center mb-6 text-indigo-400">
                             <BookOpen className="w-6 h-6" />
                         </div>
-                        <h3 className="text-xl font-bold text-white mb-4">Disciplines Enseignées</h3>
+                        <h3 className="text-xl font-bold text-white mb-4">Domaines d'Expertise</h3>
                         <ul className="space-y-3">
-                            {['Sciences économiques & Gestion', 'Marketing & Vente', 'Réalité de l’entreprise', 'Soutien filières qualifiantes'].map((item, i) => (
+                            {[
+                                'Sciences Économiques & Sociales',
+                                'Techniques Commerciales & Marketing',
+                                'Comptabilité & Gestion d’entreprise',
+                                'Bureautique & Administration'
+                            ].map((item, i) => (
                             <li key={i} className="flex items-start text-slate-400 text-sm">
                                 <CheckCircle className="w-4 h-4 text-indigo-400 mr-2 mt-1 flex-shrink-0" />
                                 <span>{item}</span>
@@ -218,9 +228,13 @@
                         <div className="w-12 h-12 bg-slate-800 rounded-xl flex items-center justify-center mb-6 text-slate-400">
                             <Briefcase className="w-6 h-6" />
                         </div>
-                        <h3 className="text-xl font-bold text-white mb-4">Collaboration & Outils</h3>
+                        <h3 className="text-xl font-bold text-white mb-4">Posture & Outils</h3>
                         <ul className="space-y-3">
-                            {['Travail d’équipe multidisciplinaire', 'Suivi individualisé des élèves', 'Maîtrise outils numériques (Teams, Canva, Office)'].map((item, i) => (
+                            {[
+                                'Travail collaboratif et concertations',
+                                'Création de supports attractifs (Teams, Canva, Office)',
+                                'Suivi de l\'élève et communication constructive'
+                            ].map((item, i) => (
                             <li key={i} className="flex items-start text-slate-400 text-sm">
                                 <CheckCircle className="w-4 h-4 text-slate-500 mr-2 mt-1 flex-shrink-0" />
                                 <span>{item}</span>
@@ -240,39 +254,39 @@
                     <div className="relative border-l-2 border-slate-800 ml-4 md:ml-6 space-y-12">
                         {[
                         {
-                            school: "Institut d’Enseignement Secondaire Paramédical Provincial (Mons)",
-                            role: "Enseignant – 6ᵉ technique (Aspirant Nursing)",
-                            details: "Animation de cours pratiques en filière paramédicale. Projets interdisciplinaires développant l’esprit critique."
+                            school: "IESPP Nursing, Mons",
+                            role: "Enseignant – 6ᵉ Technique (Aspirant Nursing)",
+                            details: "Objectif : Préparation à la vie active et responsabilisation. Action : Pilotage de projets interdisciplinaires axés sur l'autonomie et la rigueur professionnelle. Développement des \"Soft Skills\" indispensables aux futurs soignants."
                         },
                         {
-                            school: "École Le Trèfle (Pecq)",
-                            role: "Enseignant spécialisé",
-                            details: "Accompagnement individualisé. Adaptation des méthodes aux besoins spécifiques. Collaboration étroite avec équipes paramédicales."
+                            school: "École Le Trèfle, Pecq",
+                            role: "Enseignant Spécialisé – Accompagnement Individualisé",
+                            details: "Objectif : Gestion de la grande hétérogénéité et inclusion. Action : Mise en œuvre d'une pédagogie hyper-différenciée adaptée aux besoins spécifiques. Travail de concertation continu avec les équipes paramédicales."
                         },
                         {
-                            school: "Institut d’Enseignement Technique Secondaire (Charleroi)",
-                            role: "Enseignant – Gestion de projet pédagogique",
-                            details: "Modules interactifs centrés sur la planification et la coopération. Développement de l’initiative élève."
+                            school: "UT-IETS, Charleroi",
+                            role: "Enseignant – Gestion de Projet Pédagogique",
+                            details: "Objectif : Engagement de l'élève et pédagogie active. Action : Conception de modules interactifs où l'élève devient acteur de son apprentissage. Stimulation de l'initiative et de la résolution de problèmes par la pratique."
                         },
                         {
                             school: "Athénée Royal de Quiévrain",
                             role: "Professeur – Comptabilité & Gestion",
-                            details: "Transmission structurée des compétences techniques. Préparation active aux épreuves de qualification."
+                            details: "Objectif : Rigueur académique et réussite certificative. Action : Structuration des apprentissages techniques complexes. Préparation intensive et méthodologique des élèves aux Épreuves de Qualification (TFE/Jury)."
                         },
                         {
                             school: "CEFA de Tournai",
                             role: "Enseignant – Logistique & Vente",
-                            details: "Formation en alternance. Suivi individualisé et coordination avec les entreprises partenaires."
+                            details: "Objectif : Ancrage professionnel et raccrochage scolaire. Action : Formation aux compétences métier concrètes en lien direct avec les attentes des employeurs."
                         },
                         {
-                            school: "Collège de la Lys (Comines)",
-                            role: "Enseignant – Sciences économiques",
-                            details: "Animation interactive (études de cas, débats). Lien constant avec l'actualité économique."
+                            school: "Collège de la Lys, Comines",
+                            role: "Enseignant – Sciences Économiques",
+                            details: "Objectif : Éveil économique et citoyenneté. Action : Utilisation de méthodes actives (simulations, débats, études de cas réels) pour rendre l'économie vivante et développer l'esprit de synthèse des élèves."
                         },
                         {
-                            school: "Institut d’Enseignement Technique Notre-Dame (Charleroi)",
+                            school: "Institut Technique Notre-Dame, Charleroi",
                             role: "Enseignant – Gestion & Marketing",
-                            details: "Modules orientés projets. Encadrement de business plans et accompagnement de stages."
+                            details: "Objectif : Esprit d'entreprendre. Action : Encadrement complet de projets d'entreprise (Business Plans) : de l'idée à la faisabilité financière. Accompagnement des élèves dans leurs stages."
                         }
                         ].map((job, idx) => (
                         <div key={idx} className="relative pl-8 md:pl-12 group">
@@ -293,7 +307,7 @@
                 {/* Diplômes */}
                 <section className="py-20 bg-black text-white">
                     <div className="max-w-4xl mx-auto px-6 text-center">
-                    <h2 className="text-3xl font-bold mb-12">Formation</h2>
+                    <h2 className="text-3xl font-bold mb-12">Formation & Titres Pédagogiques</h2>
                     <div className="grid md:grid-cols-2 gap-8">
                         <div className="p-6 border border-slate-800 rounded-xl bg-slate-900">
                         <Award className="w-10 h-10 text-yellow-500 mx-auto mb-4" />
@@ -319,7 +333,7 @@
                         <Mail className="w-5 h-5 text-slate-500 group-hover:text-blue-400" />
                         <span className="text-slate-300 group-hover:text-blue-200 font-medium">AmorElhamrouni@gmail.com</span>
                         </a>
-                        <a href="tel:0487898793" className="flex items-center justify-center space-x-3 px-8 py-4 bg-slate-900 border border-slate-800 rounded-lg hover:bg-slate-800 hover:border-green-500/50 transition-all group">
+                        <a href="tel:0032487898793" className="flex items-center justify-center space-x-3 px-8 py-4 bg-slate-900 border border-slate-800 rounded-lg hover:bg-slate-800 hover:border-green-500/50 transition-all group">
                         <Phone className="w-5 h-5 text-slate-500 group-hover:text-green-400" />
                         <span className="text-slate-300 group-hover:text-green-200 font-medium">0487.89.87.93</span>
                         </a>
